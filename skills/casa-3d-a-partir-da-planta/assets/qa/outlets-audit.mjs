@@ -264,7 +264,7 @@ const out = {
   tomadas: checks,
   falhas: fails,
 };
-writeFileSync(new URL('./outlets-audit.json', import.meta.url), JSON.stringify(out, null, 2));
+writeFileSync(process.env.AUDIT_JSON || './outlets-audit.json', JSON.stringify(out, null, 2));   // grava no diretório atual, não dentro da skill
 
 console.log('\n=== TOTAIS ===');
 console.log(JSON.stringify(out.totais));
