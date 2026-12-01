@@ -2,11 +2,11 @@
 """Gera o HTML final a partir do modelo-fonte, trocando os marcadores base64.
 
 Uso:
-  python build.py --template casa_template.html --plan plan.b64 --out casa_out.html [--car car.b64] [--preview] [--standalone]
+  python build.py --template casa_template.html --plan plan.b64 --out casa_out.html [--preview] [--standalone]
 
 Marcadores:
   __PLAN_B64__  planta de fundo (PNG em base64, sem o prefixo "data:")
-  __SW4_B64__   modelo do carro (GLB em base64, sem o prefixo). Sem carro, deixe vazio e remova o módulo de veículo.
+  O carro NÃO é embutido: é o arquivo sw4.glb ao lado do HTML, baixado só quando a pessoa marca "Carro" (ver references/06).
 
 --standalone grava o --out como documento completo (doctype, UTF-8, viewport). Use para hospedar
 fora de artefato (index.html em servidor); sem isso o navegador lê os acentos errado.
@@ -19,7 +19,6 @@ import argparse, os, sys
 ap = argparse.ArgumentParser()
 ap.add_argument('--template', required=True)
 ap.add_argument('--plan', required=True)
-ap.add_argument('--car', default=None)
 ap.add_argument('--out', required=True)
 ap.add_argument('--preview', action='store_true')
 ap.add_argument('--standalone', action='store_true')
@@ -27,8 +26,7 @@ a = ap.parse_args()
 
 s = open(a.template, encoding='utf-8').read()
 s = s.replace('__PLAN_B64__', open(a.plan).read().strip())
-s = s.replace('__SW4_B64__', open(a.car).read().strip() if a.car else '')
-if '__PLAN_B64__' in s or '__SW4_B64__' in s:
+if '__PLAN_B64__' in s:
     sys.exit('Marcador não substituído')
 if '__dbg' in s:
     print('AVISO: o HTML ainda contém o gancho de depuração __dbg. Remova antes de publicar.', file=sys.stderr)

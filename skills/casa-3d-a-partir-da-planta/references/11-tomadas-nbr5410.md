@@ -69,7 +69,7 @@ Seção `TOMADAS ELÉTRICAS` da implementação de referência.
 - **Conferência:** `OUTLET_RULES` é gerada a partir de `ROOMS` (área `a` e perímetro `p`) e
   `outletReport()` compara previsto × mínimo, incluindo as 2 tomadas da pia. Rode
   `console.table(outletReport())` e **todas as linhas devem estar `ok`**.
-- **Teste automatizado:** `.qa/outlets-audit.mjs` confere quantidade, posição, vãos, móveis,
+- **Teste automatizado:** `assets/qa/outlets-audit.mjs` confere quantidade, posição, vãos, móveis,
   volumes de banheiro, TUE, DR, potência e a geometria NBR 14136 (falha com código de saída 1).
 - Camada `t-outlets` para ligar e desligar; o material usa `clippingPlanes` para acompanhar o corte.
 
@@ -89,7 +89,7 @@ Seção `TOMADAS ELÉTRICAS` da implementação de referência.
    5 a 10 cm), em canto de parede, e **nunca sob o tampo** de uma bancada quando o uso é de
    equipamento de bancada (micro-ondas, forno etc.).
 6. Registre os pontos em `OUTLETS`; calcule `va` e `dr`; rode `outletReport()` e
-   `node .qa/outlets-audit.mjs`.
+   `node assets/qa/outlets-audit.mjs casa_out.html`.
 
 ## Armadilhas
 

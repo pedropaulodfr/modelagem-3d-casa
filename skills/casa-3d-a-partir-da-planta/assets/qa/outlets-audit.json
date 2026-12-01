@@ -1,0 +1,1090 @@
+{
+  "arquivo": "C:/Users/ppdfr/AppData/Local/Temp/claude/86689fcd66a02b1a/62fca4fa-8691-4a9d-9925-02ed0152216b/scratchpad/final/site/index.html",
+  "geradoEm": "2026-12-01T13:04:07.510Z",
+  "totais": {
+    "pontos": 36,
+    "tomadas": 39,
+    "ambientes": 11,
+    "comDR": 13,
+    "tue": 4,
+    "acimaPia": 2
+  },
+  "nbr5410": {
+    "minimos": [
+      {
+        "ambiente": "Quarto 02",
+        "area": 12.09,
+        "perimetro": 14.06,
+        "minimo": 3,
+        "previstos": 5,
+        "ok": true,
+        "regra": "9.5.2.2.1-d 14.06 m ÷ 5 m = 3 pontos"
+      },
+      {
+        "ambiente": "Quarto 01",
+        "area": 9,
+        "perimetro": 12,
+        "minimo": 3,
+        "previstos": 5,
+        "ok": true,
+        "regra": "9.5.2.2.1-d 12 m ÷ 5 m = 3 pontos"
+      },
+      {
+        "ambiente": "BWC social",
+        "area": 3.9,
+        "perimetro": 8.6,
+        "minimo": 1,
+        "previstos": 1,
+        "ok": true,
+        "regra": "9.5.2.2.1-a banheiro: 1 ponto junto ao lavatório (9.1)"
+      },
+      {
+        "ambiente": "BWC suíte",
+        "area": 3.9,
+        "perimetro": 8.6,
+        "minimo": 1,
+        "previstos": 1,
+        "ok": true,
+        "regra": "9.5.2.2.1-a banheiro: 1 ponto junto ao lavatório (9.1)"
+      },
+      {
+        "ambiente": "Suíte",
+        "area": 12.09,
+        "perimetro": 14.06,
+        "minimo": 3,
+        "previstos": 6,
+        "ok": true,
+        "regra": "9.5.2.2.1-d 14.06 m ÷ 5 m = 3 pontos"
+      },
+      {
+        "ambiente": "Cozinha",
+        "area": 19.49,
+        "perimetro": 19.68,
+        "minimo": 6,
+        "previstos": 7,
+        "ok": true,
+        "regra": "9.5.2.2.1-b 19.68 m ÷ 3,5 m = 6 pontos, com ≥ 2 tomadas acima da bancada da pia"
+      },
+      {
+        "ambiente": "Despensa",
+        "area": 2.12,
+        "perimetro": 6.06,
+        "minimo": 1,
+        "previstos": 1,
+        "ok": true,
+        "regra": "9.5.2.2.1-e área ≤ 2,25 m²: 1 ponto (pode ficar a ≤ 0,80 m da porta)"
+      },
+      {
+        "ambiente": "A. Serviço",
+        "area": 2.32,
+        "perimetro": 6.26,
+        "minimo": 2,
+        "previstos": 2,
+        "ok": true,
+        "regra": "9.5.2.2.1-b 6.26 m ÷ 3,5 m = 2 pontos, com ≥ 2 tomadas acima da bancada da pia"
+      },
+      {
+        "ambiente": "Sala de estar/jantar",
+        "area": 13.86,
+        "perimetro": 15.3,
+        "minimo": 4,
+        "previstos": 6,
+        "ok": true,
+        "regra": "9.5.2.2.1-d 15.3 m ÷ 5 m = 4 pontos"
+      },
+      {
+        "ambiente": "Varanda",
+        "area": 6.33,
+        "perimetro": 11.2,
+        "minimo": 1,
+        "previstos": 1,
+        "ok": true,
+        "regra": "9.5.2.2.1-c varanda: 1 ponto"
+      },
+      {
+        "ambiente": "Garagem",
+        "area": 18.72,
+        "perimetro": 17.32,
+        "minimo": 0,
+        "previstos": 1,
+        "ok": true,
+        "regra": "área externa descoberta (vaga): sem mínimo; DR 30 mA obrigatório (5.1.3.2.2-d)"
+      }
+    ],
+    "tue": [
+      {
+        "id": "Q2-AR",
+        "tomada": "2P+T 20 A (NBR 14136)",
+        "at": [
+          4.16,
+          2.75
+        ],
+        "h": 2.25,
+        "eq": [
+          4.16,
+          2.4
+        ],
+        "distEquip": 0.35,
+        "sobTampo": false
+      },
+      {
+        "id": "Q1-AR",
+        "tomada": "2P+T 20 A (NBR 14136)",
+        "at": [
+          2.6,
+          6.261
+        ],
+        "h": 2.25,
+        "eq": [
+          2.25,
+          6.261
+        ],
+        "distEquip": 0.35,
+        "sobTampo": false
+      },
+      {
+        "id": "ST-AR",
+        "tomada": "2P+T 20 A (NBR 14136)",
+        "at": [
+          4.16,
+          11.9
+        ],
+        "h": 2.25,
+        "eq": [
+          4.16,
+          12.25
+        ],
+        "distEquip": 0.35,
+        "sobTampo": false
+      },
+      {
+        "id": "CZ-AMERICANA",
+        "tomada": "2P+T 20 A (NBR 14136)",
+        "at": [
+          7.24,
+          8.93
+        ],
+        "h": 1.1,
+        "eq": [
+          6,
+          9.19
+        ],
+        "distEquip": 1.27,
+        "sobTampo": false
+      }
+    ],
+    "dr": [
+      "BWC social",
+      "BWC suíte",
+      "Cozinha",
+      "A. Serviço",
+      "Garagem",
+      "Varanda"
+    ],
+    "potencias": {
+      "totalMolhados": 11,
+      "porAmbiente": 2,
+      "banheiros": "600 VA (1 ponto)",
+      "cozinha": "600 VA em 2 pontos + 100 VA nos demais",
+      "servico": "600 VA em 2 pontos"
+    }
+  },
+  "nbr14136": {
+    "geometria": {
+      "furo10": 4.3,
+      "furo20": 5,
+      "fases": 19,
+      "terra": 3
+    },
+    "faixas": {
+      "furo10": [
+        4.3,
+        4.5
+      ],
+      "furo20": [
+        5,
+        5.2
+      ],
+      "fases": [
+        18.8,
+        19.2
+      ],
+      "terra": [
+        2.85,
+        3.15
+      ]
+    },
+    "ok": true
+  },
+  "tomadas": [
+    {
+      "id": "Q2-CAB-1",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Quarto 02",
+      "ambienteReal": "Quarto 02",
+      "at": [
+        0.13,
+        0.9
+      ],
+      "n": [
+        1,
+        0
+      ],
+      "h": 0.55,
+      "use": "cabeceira, carregador",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.09,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "Q2-CAB-2",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Quarto 02",
+      "ambienteReal": "Quarto 02",
+      "at": [
+        0.13,
+        2.75
+      ],
+      "n": [
+        1,
+        0
+      ],
+      "h": 0.55,
+      "use": "cabeceira, carregador",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.48,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "Q2-TV",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Quarto 02",
+      "ambienteReal": "Quarto 02",
+      "at": [
+        4.16,
+        1.85
+      ],
+      "n": [
+        -1,
+        0
+      ],
+      "h": 1.25,
+      "use": "televisão (parede oposta à cama)",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 1.24,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "Q2-GER",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Quarto 02",
+      "ambienteReal": "Quarto 02",
+      "at": [
+        4.16,
+        0.75
+      ],
+      "n": [
+        -1,
+        0
+      ],
+      "h": 0.3,
+      "use": "uso geral, limpeza",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.58,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "Q2-AR",
+      "tipo": "2P+T 20 A (NBR 14136)",
+      "amp": 20,
+      "ambiente": "Quarto 02",
+      "ambienteReal": "Quarto 02",
+      "at": [
+        4.16,
+        2.75
+      ],
+      "n": [
+        -1,
+        0
+      ],
+      "h": 2.25,
+      "use": "ar-condicionado split (evaporadora), 20 A, circuito independente",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.34,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": null,
+      "tue": true
+    },
+    {
+      "id": "Q1-CAB-1",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Quarto 01",
+      "ambienteReal": "Quarto 01",
+      "at": [
+        0.13,
+        3.98
+      ],
+      "n": [
+        1,
+        0
+      ],
+      "h": 0.55,
+      "use": "cabeceira, carregador",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.14,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "Q1-CAB-2",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Quarto 01",
+      "ambienteReal": "Quarto 01",
+      "at": [
+        0.13,
+        5.98
+      ],
+      "n": [
+        1,
+        0
+      ],
+      "h": 0.55,
+      "use": "cabeceira, carregador",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.58,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "Q1-TV",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Quarto 01",
+      "ambienteReal": "Quarto 01",
+      "at": [
+        3.13,
+        4.6
+      ],
+      "n": [
+        -1,
+        0
+      ],
+      "h": 1.25,
+      "use": "televisão (parede oposta à cama)",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.73,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "Q1-GER",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Quarto 01",
+      "ambienteReal": "Quarto 01",
+      "at": [
+        3.13,
+        3.75
+      ],
+      "n": [
+        -1,
+        0
+      ],
+      "h": 0.3,
+      "use": "uso geral, limpeza",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.45,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "Q1-AR",
+      "tipo": "2P+T 20 A (NBR 14136)",
+      "amp": 20,
+      "ambiente": "Quarto 01",
+      "ambienteReal": "Quarto 01",
+      "at": [
+        2.6,
+        6.261
+      ],
+      "n": [
+        0,
+        -1
+      ],
+      "h": 2.25,
+      "use": "ar-condicionado split (evaporadora), 20 A, circuito independente",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.49,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": null,
+      "tue": true
+    },
+    {
+      "id": "ST-CAB-1",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Suíte",
+      "ambienteReal": "Suíte",
+      "at": [
+        0.13,
+        9.5
+      ],
+      "n": [
+        1,
+        0
+      ],
+      "h": 0.55,
+      "use": "cabeceira, carregador",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.62,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "ST-CAB-2",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Suíte",
+      "ambienteReal": "Suíte",
+      "at": [
+        0.13,
+        11.52
+      ],
+      "n": [
+        1,
+        0
+      ],
+      "h": 0.55,
+      "use": "cabeceira, carregador",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.13,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "ST-MESA",
+      "tipo": "2 x 2P+T 10 A (4x4)",
+      "amp": 10,
+      "ambiente": "Suíte",
+      "ambienteReal": "Suíte",
+      "at": [
+        4.16,
+        10.84
+      ],
+      "n": [
+        -1,
+        0
+      ],
+      "h": 1.05,
+      "use": "mesa de trabalho (notebook e carregadores)",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 1.53,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "ST-TV",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Suíte",
+      "ambienteReal": "Suíte",
+      "at": [
+        4.16,
+        9.75
+      ],
+      "n": [
+        -1,
+        0
+      ],
+      "h": 1.25,
+      "use": "televisão (parede oposta à cama)",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.46,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "ST-GER",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Suíte",
+      "ambienteReal": "Suíte",
+      "at": [
+        3.4,
+        12.251
+      ],
+      "n": [
+        0,
+        -1
+      ],
+      "h": 0.3,
+      "use": "uso geral, limpeza",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.72,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "ST-AR",
+      "tipo": "2P+T 20 A (NBR 14136)",
+      "amp": 20,
+      "ambiente": "Suíte",
+      "ambienteReal": "Suíte",
+      "at": [
+        4.16,
+        11.9
+      ],
+      "n": [
+        -1,
+        0
+      ],
+      "h": 2.25,
+      "use": "ar-condicionado split (evaporadora), 20 A, circuito independente",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.88,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": null,
+      "tue": true
+    },
+    {
+      "id": "BS-LAV",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "BWC social",
+      "ambienteReal": "BWC social",
+      "at": [
+        2.45,
+        7.691
+      ],
+      "n": [
+        0,
+        -1
+      ],
+      "h": 1.2,
+      "use": "secador e barbeador, ao lado do lavatório",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.64,
+      "volume": 3,
+      "volumeOk": true,
+      "dr": true,
+      "va": 600
+    },
+    {
+      "id": "BE-LAV",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "BWC suíte",
+      "ambienteReal": "BWC suíte",
+      "at": [
+        2.65,
+        7.821
+      ],
+      "n": [
+        0,
+        1
+      ],
+      "h": 1.2,
+      "use": "secador e barbeador, ao lado do lavatório",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.44,
+      "volume": 3,
+      "volumeOk": true,
+      "dr": true,
+      "va": 600
+    },
+    {
+      "id": "CZ-GELADEIRA",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Cozinha",
+      "ambienteReal": "Cozinha",
+      "at": [
+        7.24,
+        5.32
+      ],
+      "n": [
+        -1,
+        0
+      ],
+      "h": 0.3,
+      "use": "geladeira (ponto próprio, ao lado)",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 1.17,
+      "volume": null,
+      "volumeOk": null,
+      "dr": true,
+      "va": 600
+    },
+    {
+      "id": "CZ-BANCADA",
+      "tipo": "2 x 2P+T 10 A (4x4)",
+      "amp": 10,
+      "ambiente": "Cozinha",
+      "ambienteReal": "Cozinha",
+      "at": [
+        7.24,
+        7
+      ],
+      "n": [
+        -1,
+        0
+      ],
+      "h": 1.02,
+      "use": "2 tomadas acima da bancada da pia (parede sob o peitoril da janela da cuba)",
+      "apoio": "parede sob janela J3",
+      "vaos": [],
+      "folga": 0,
+      "volume": null,
+      "volumeOk": null,
+      "dr": true,
+      "va": 600
+    },
+    {
+      "id": "CZ-GER-2",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Cozinha",
+      "ambienteReal": "Cozinha",
+      "at": [
+        6,
+        5.121
+      ],
+      "n": [
+        0,
+        1
+      ],
+      "h": 1.1,
+      "use": "uso geral (liquidificador, fritadeira elétrica)",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.65,
+      "volume": null,
+      "volumeOk": null,
+      "dr": true,
+      "va": 100
+    },
+    {
+      "id": "CZ-COIFA",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Cozinha",
+      "ambienteReal": "Cozinha",
+      "at": [
+        7.24,
+        8.15
+      ],
+      "n": [
+        -1,
+        0
+      ],
+      "h": 2.05,
+      "use": "depurador, acima do fogão",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.39,
+      "volume": null,
+      "volumeOk": null,
+      "dr": true,
+      "va": 100
+    },
+    {
+      "id": "CZ-AMERICANA",
+      "tipo": "2P+T 20 A (NBR 14136)",
+      "amp": 20,
+      "ambiente": "Cozinha",
+      "ambienteReal": "Cozinha",
+      "at": [
+        7.24,
+        8.93
+      ],
+      "n": [
+        -1,
+        0
+      ],
+      "h": 1.1,
+      "use": "micro-ondas ou forno elétrico no balcão (TUE, tomada de 20 A, circuito independente; a <= 1,5 m do equipamento)",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 1.17,
+      "volume": null,
+      "volumeOk": null,
+      "dr": true,
+      "va": null,
+      "tue": true
+    },
+    {
+      "id": "CZ-GER",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Cozinha",
+      "ambienteReal": "Cozinha",
+      "at": [
+        3.26,
+        8.4
+      ],
+      "n": [
+        1,
+        0
+      ],
+      "h": 0.3,
+      "use": "uso geral, limpeza",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.69,
+      "volume": null,
+      "volumeOk": null,
+      "dr": true,
+      "va": 100
+    },
+    {
+      "id": "SL-TV",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Sala de estar/jantar",
+      "ambienteReal": "Sala de estar/jantar",
+      "at": [
+        4.29,
+        11.05
+      ],
+      "n": [
+        1,
+        0
+      ],
+      "h": 1.25,
+      "use": "televisão",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 1.73,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "SL-RACK",
+      "tipo": "2 x 2P+T 10 A (4x4)",
+      "amp": 10,
+      "ambiente": "Sala de estar/jantar",
+      "ambienteReal": "Sala de estar/jantar",
+      "at": [
+        4.29,
+        10.4
+      ],
+      "n": [
+        1,
+        0
+      ],
+      "h": 0.3,
+      "use": "rack: decodificador e som",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 1.09,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "SL-REDE",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Sala de estar/jantar",
+      "ambienteReal": "Sala de estar/jantar",
+      "at": [
+        4.29,
+        9.7
+      ],
+      "n": [
+        1,
+        0
+      ],
+      "h": 0.3,
+      "use": "roteador e equipamentos de rede",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.41,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "SL-SOFA",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Sala de estar/jantar",
+      "ambienteReal": "Sala de estar/jantar",
+      "at": [
+        7.24,
+        13.72
+      ],
+      "n": [
+        -1,
+        0
+      ],
+      "h": 0.45,
+      "use": "carregador ao lado do sofá",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.2,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "SL-GER",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Sala de estar/jantar",
+      "ambienteReal": "Sala de estar/jantar",
+      "at": [
+        4.7,
+        13.821
+      ],
+      "n": [
+        0,
+        -1
+      ],
+      "h": 0.3,
+      "use": "aspirador de pó",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.37,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "SJ-GER",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Sala de estar/jantar",
+      "ambienteReal": "Sala de estar/jantar",
+      "at": [
+        7.24,
+        9.6
+      ],
+      "n": [
+        -1,
+        0
+      ],
+      "h": 0.3,
+      "use": "uso geral, equipamentos temporários",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 1.3,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "AS-MAQUINA",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "A. Serviço",
+      "ambienteReal": "A. Serviço",
+      "at": [
+        7.24,
+        3
+      ],
+      "n": [
+        -1,
+        0
+      ],
+      "h": 1.1,
+      "use": "máquina de lavar",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.4,
+      "volume": null,
+      "volumeOk": null,
+      "dr": true,
+      "va": 600
+    },
+    {
+      "id": "AS-FERRO",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "A. Serviço",
+      "ambienteReal": "A. Serviço",
+      "at": [
+        5.31,
+        3.3
+      ],
+      "n": [
+        1,
+        0
+      ],
+      "h": 1.1,
+      "use": "ferro de passar e uso geral",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.66,
+      "volume": null,
+      "volumeOk": null,
+      "dr": true,
+      "va": 600
+    },
+    {
+      "id": "DS-GER",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Despensa",
+      "ambienteReal": "Despensa",
+      "at": [
+        7.24,
+        4.4
+      ],
+      "n": [
+        -1,
+        0
+      ],
+      "h": 0.3,
+      "use": "freezer ou uso geral (1 ponto, área <= 2,25 m²)",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 1.8,
+      "volume": null,
+      "volumeOk": null,
+      "dr": false,
+      "va": 100
+    },
+    {
+      "id": "CR-GER",
+      "tipo": "2P+T 10 A (NBR 14136)",
+      "amp": 10,
+      "ambiente": "Cozinha",
+      "ambienteReal": "Cozinha",
+      "at": [
+        3.26,
+        4.3
+      ],
+      "n": [
+        1,
+        0
+      ],
+      "h": 0.3,
+      "use": "passagem para os quartos, limpeza",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 1,
+      "volume": null,
+      "volumeOk": null,
+      "dr": true,
+      "va": 100
+    },
+    {
+      "id": "VR-LUZ",
+      "tipo": "2P+T 10 A com tampa (IP44)",
+      "amp": 10,
+      "ambiente": "Varanda",
+      "ambienteReal": "Varanda",
+      "at": [
+        2.17,
+        12.381
+      ],
+      "n": [
+        0,
+        1
+      ],
+      "h": 0.45,
+      "use": "abajur e carregador, entre as poltronas",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 1.95,
+      "volume": null,
+      "volumeOk": null,
+      "dr": true,
+      "va": 100
+    },
+    {
+      "id": "GR-GER",
+      "tipo": "2P+T 10 A com tampa (IP44)",
+      "amp": 10,
+      "ambiente": "Garagem",
+      "ambienteReal": "?",
+      "at": [
+        4.75,
+        13.951
+      ],
+      "n": [
+        0,
+        1
+      ],
+      "h": 0.6,
+      "use": "limpeza da vaga e ferramentas (fachada, junto à vaga)",
+      "apoio": "parede",
+      "vaos": [],
+      "folga": 0.38,
+      "volume": null,
+      "volumeOk": null,
+      "dr": true,
+      "va": 100
+    }
+  ],
+  "falhas": []
+}

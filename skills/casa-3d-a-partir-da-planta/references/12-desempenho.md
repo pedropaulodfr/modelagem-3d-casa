@@ -29,3 +29,9 @@
 - Meta: chamadas de desenho baixas (dezenas, não milhares), sem travar ao trocar horário, 30+ fps em notebook comum.
 - No projeto original, o custo contínuo da noite (≈ 46 luzes) **não** foi reduzido sem alterar a iluminação; ficou como limitação conhecida.
 - Registre antes e depois (F3) a cada módulo grande.
+
+## Padrão de qualidade (versão final)
+
+- **A página sempre inicia em "Desempenho"**, em qualquer aparelho. Nunca inicia em "Alto". A resolução automática continua ajustando o pixel ratio, e a pessoa sobe a qualidade à mão se quiser. No código: `const Q = { name: 'desempenho', ... }` e `qs.value = 'desempenho'; setQuality('desempenho')` (não detectar aparelho fraco para decidir).
+- **Peso da página inicial ≈ 300 KB** (sem o carro, que é baixado sob demanda; ver fase 6).
+- Cada módulo novo passa pelo mesmo critério: padrão desligado ou barato, e custo só quando a pessoa pede.

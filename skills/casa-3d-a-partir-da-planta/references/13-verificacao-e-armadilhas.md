@@ -26,7 +26,7 @@
 - [ ] Sem travada ao trocar horário; resolução automática funcionando.
 
 **Elétrica**
-- [ ] `node .qa/outlets-audit.mjs` sem falhas: mínimos por ambiente, 2 tomadas acima da pia, volumes de banheiro, TUE, DR, potência e furos NBR 14136.
+- [ ] `node assets/qa/outlets-audit.mjs casa_out.html` sem falhas: mínimos por ambiente, 2 tomadas acima da pia, volumes de banheiro, TUE, DR, potência e furos NBR 14136.
 - [ ] Close-ups das tomadas: 3 furos 2P+T, fases a 19 mm, terra a 3 mm, furo maior na de 20 A, superfície hexagonal.
 - [ ] Nenhuma tomada atrás de móvel alto, folha de porta, sob tampo de bancada ou dentro de vão de janela.
 - [ ] TUEs de 20 A dos splits de ar-condicionado nos dormitórios: altos, a ≤ 1,5 m da evaporadora e em circuito independente.
@@ -66,7 +66,7 @@ Exponha um gancho **temporário** só em `localhost`: `if (location.hostname ===
 
 ## Entrega
 
-1. Gere `casa_out.html` (`scripts/build.py`).
+1. Gere `casa_out.html` (`scripts/build.py`; `--standalone` se for hospedar em servidor). Se houver carro, leve o `sw4.glb` junto.
 2. Abra e confira o checklist.
 3. Publique (se for artefato) e abra o link publicado: o ambiente pode se comportar diferente do preview local (ex.: `fetch`).
 3b. **Hospedagem própria (`index.html` em servidor):** gere com `build.py --standalone`. O modelo-fonte é um fragmento sem `<meta charset>`; sem o cabeçalho o navegador lê UTF-8 como Latin-1 e os acentos aparecem quebrados ("VocÃª estÃ¡"). Incidente real em spaceapps.online/casa-3d.
@@ -79,3 +79,12 @@ Exponha um gancho **temporário** só em `localhost`: `if (location.hostname ===
 - Colisão dos canteiros do paisagismo não testada andando em todos os pontos.
 - Calhas da cobertura sem caimento modelado; cobertura conceitual.
 - Tomadas de bancada: a janela sobre a cuba obriga a usar a parede **sob o peitoril**; se não houver essa faixa, declarar a exceção.
+
+## Armadilhas da versão final
+
+- **Acentos quebrados ("VocÃª estÃ¡")** em servidor próprio: faltou `<meta charset="utf-8">` (use `--standalone`).
+- **Elemento com `hidden` que não some:** falta a regra `[hidden] { display: none !important; }`.
+- **Painel que reabre sozinho ou pisca:** o estado salvo precisa ser aplicado antes da primeira pintura.
+- **Carro no HTML:** não embuta o GLB em base64; mantenha sob demanda (página leve).
+- **Qualidade "Alto" como padrão:** não. Sempre "Desempenho".
+- **Referência a repositório de outra pessoa** (CDN, URLs) dentro do código copiado: remova ou troque pela sua.

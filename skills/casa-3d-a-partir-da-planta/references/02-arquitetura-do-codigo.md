@@ -36,7 +36,7 @@ Um único `<script type="module">` com seções em ordem. Os "módulos" são se�
 
 ## Build
 
-O HTML-fonte (`casa_template.html`) tem marcadores `__PLAN_B64__` e `__SW4_B64__`. `scripts/build.py` substitui os marcadores e grava o HTML final. **Nunca edite o final.**
+O HTML-fonte (`casa_template.html`) tem o marcador `__PLAN_B64__` (o carro não é mais embutido: é o arquivo `sw4.glb`, ver fase 6). `scripts/build.py` substitui os marcadores e grava o HTML final. **Nunca edite o final.**
 
 Para testar localmente, sirva a pasta com um servidor simples e abra `preview.html`. Se for testar em ferramenta com navegador embutido, evite aba oculta: compilação pesada de shaders pode estourar tempo.
 
@@ -46,3 +46,9 @@ Para testar localmente, sirva a pasta com um servidor simples e abra `preview.ht
 - Os três modos funcionam; o corte de paredes funciona de 0 a `H`.
 - Rótulos dos cômodos aparecem e a lista de cômodos leva a câmera até eles.
 - Em caminhar, não atravessa paredes; as portas abrem ao chegar perto.
+
+## Painel de controles (versão final)
+
+- **Recolhível em desktop e celular:** botão "Minimizar/Expandir" no cabeçalho (que é `position: sticky`, para continuar alcançável com o painel rolado), atalho **M** e estado lembrado em `localStorage` (chave `casa3d:painel-min`, sempre dentro de `try/catch`). Um `<script>` curto logo após o painel aplica a classe `min` **antes da primeira pintura**, para não piscar aberto. Minimizado vira uma pílula no canto; no celular, no modo Caminhar, sobe para não cobrir o D-pad (`body.walking`).
+- **`[hidden] { display: none !important; }`** no CSS: sem isso o `display:flex/grid` de `#hud` e `#pad` vence o atributo `hidden` e eles nunca somem.
+- **Codificação:** o fonte é um fragmento sem `<meta charset>`. Para hospedar fora de artefato use `build.py --standalone` (ver fase 13).

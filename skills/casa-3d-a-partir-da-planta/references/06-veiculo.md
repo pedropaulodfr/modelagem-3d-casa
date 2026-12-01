@@ -1,30 +1,28 @@
-# Fase 6: veículo (opcional)
+# Fase 6: veículo (opcional, carregado sob demanda)
 
-**Objetivo:** um carro realista na vaga da garagem, com troca de cor, sem peso excessivo.
+**Objetivo:** um carro realista na vaga da garagem, com troca de cor, **sem pesar na página**.
 
 ## O que foi feito no projeto original
 
-- Primeira versão: sedã **procedural** (Toyota Yaris), com carroceria por superelipsoides, vidros, faróis, rodas e emblemas. Foi substituída por um **modelo real**.
-- Versão final: **Toyota SW4 2022**, malha real convertida do SketchUp (`.skp`) para **GLB**, embutida em base64 (`__SW4_B64__`, ≈ 5,9 MB). Seção `VEÍCULO` da implementação de referência.
-- **Carregamento sem `fetch`:** o visualizador de artefatos bloqueia `fetch`, então o GLB é decodificado com `atob` e processado com `GLTFLoader.parse`:
-  ```js
-  const bin = atob(CAR_GLB.slice(CAR_GLB.indexOf(',') + 1)), bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  const gltf = await new Promise((ok, fail) => new GLTFLoader().parse(bytes.buffer, '', ok, fail));
-  ```
-  Usar `fetch` ou `loader.load(dataURL)` fez o carro **sumir** no artefato. Esse foi um bug real.
-- **Cor** (`setCarColor`): seletor "Cor do SW4" altera o material `pintura` (branco pérola e outras).
-- **Pintura conforme fotos:** quando o modelo não separa o preto, recorte por região com `splitMeshByTriangle(mesh, pred, mat)`: separa os triângulos cujo centroide atende a um predicado (em coordenadas do GLB) e entrega a outro material. Original: colunas, teto e moldura das janelas em preto brilhante; frisos e estribos pretos; aros grafite; moldura dos faróis em cinza escuro; placa branca. Os predicados `SW4_BLACK_BODY` e `SW4_BLACK_CHROME` são por região, então a borda não é perfeita.
-- **Posição:** a vaga é o retângulo da garagem da planta; o carro entra de frente e **não colide** com a vaga.
+- Primeira versão: sedã **procedural**, depois um **Toyota SW4 2022** real (malha convertida do SketchUp `.skp` para **GLB**, ≈ 105 mil triângulos, 11 malhas por papel de material).
+- **Primeiro embutido em base64** (≈ 5,9 MB dentro do HTML). Isso deixava a página pesada para quem nem queria ver o carro. **Versão final: o GLB fica num arquivo separado (`sw4.glb`, ≈ 4,4 MB) e só é baixado quando a pessoa marca "Carro SW4" no painel.** A página inicial tem ≈ 300 KB.
+- Seção `VEÍCULO` da implementação de referência: `CAR_URLS`, `fetchCarGLB()`, `loadCar()`, `setCarVisible(on)`, `setCarColor(nome)`.
+- **Padrão: desligado.** O carro não existe na cena até a primeira vez que a caixa é marcada; depois disso só alterna `visible`. Ao ligar, `setCarVisible` coloca o retângulo da vaga (`CAR_RECT`) em `obstacles` (colisão do modo Caminhar); ao desligar, tira.
+- O download mostra "Carregando o carro SW4 (~4,4 MB)…" e, se falhar, desmarca a caixa e avisa que não foi possível carregar. Cache: `fetch(url, { cache: 'force-cache' })`. Um GLB com menos de 1 MB é tratado como download incompleto.
+- **Parse sem `loader.load`:** `GLTFLoader().parse(arrayBuffer, '', ok, fail)` com o `ArrayBuffer` do `fetch`.
+- **Cor** (`setCarColor`): o seletor "Cor do SW4" só aparece com o carro ligado e altera o material `pintura`.
+- **Pintura conforme fotos:** `splitMeshByTriangle(mesh, pred, mat)` separa triângulos por região (colunas, teto, frisos, estribos em preto; aros grafite; placa branca). As bordas não são perfeitas.
 
 ## Como adaptar
 
-1. **Pergunte** se a pessoa quer carro e **qual**. Peça o arquivo (GLB ou SKP/OBJ para converter). Não há como baixar modelos protegidos por licença: use o que a pessoa fornecer.
-2. Converta para GLB, reduza polígonos e texturas (alvo: poucos MB), codifique em base64 e use o marcador no build.
-3. Sem modelo: deixe o marcador `__SW4_B64__` vazio. O carregamento está dentro de `try/catch`: o código só avisa no console e a cena segue **sem carro** (garagem vazia). Se quiser algo no lugar, faça um carro procedural simples (carroceria, vidros, rodas). Declare. Se não for usar carro, remova também o seletor "Cor do SW4" do painel.
-4. Ajuste escala (um carro de passeio tem ≈ 4,5 m de comprimento e 1,8 m de largura), posição e rotação para a vaga da planta.
-5. Se quiser pintura específica, fotografe a referência e use `splitMeshByTriangle` com limites ajustados à malha (abra o modelo para ver as coordenadas).
+1. **Pergunte** se a pessoa quer carro e **qual**. Peça o arquivo (GLB, ou SKP/OBJ para converter). Modelos protegidos por licença não podem ser baixados por você: use o que a pessoa fornecer e **cite a autoria** no cabeçalho do módulo.
+2. Converta para GLB, reduza polígonos e texturas (alvo: poucos MB) e **publique `sw4.glb` ao lado do HTML** (mesma pasta). Se o HTML for aberto de outro endereço, acrescente a URL pública do arquivo em `CAR_URLS`.
+3. Ajuste escala (carro de passeio ≈ 4,5 m × 1,8 m), `CAR_RECT` (a vaga da planta) e rotação.
+4. **Sem carro:** apague o módulo de veículo e as linhas "Carro" e "Cor" do painel. Declare.
+5. Pintura específica: abra o modelo, veja as coordenadas e ajuste `SW4_BLACK_BODY` e `SW4_BLACK_CHROME`.
 
 ## Verificação
 
-Carro visível no artefato publicado (não só no preview local), dentro da vaga, sem atravessar muro ou pilar, e com a cor trocando pelo seletor.
+- Página inicial leve e **sem o carro**; marcar a caixa baixa o GLB, mostra o carro dentro da vaga, sem atravessar muro ou pilar; desmarcar esconde e libera a colisão.
+- A cor troca pelo seletor. Teste com o `sw4.glb` **ausente** (falha tratada, caixa desmarca).
+- **Artefato publicado:** o visualizador de artefatos pode bloquear `fetch`. Se for o seu caso, hospede a página em servidor próprio (`build.py --standalone`) e leve o `sw4.glb` junto.

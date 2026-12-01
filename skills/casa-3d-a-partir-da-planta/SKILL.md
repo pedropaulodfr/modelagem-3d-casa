@@ -1,6 +1,6 @@
 ---
 name: casa-3d-a-partir-da-planta
-description: Gera uma maquete 3D interativa e realista de uma residência (Three.js 0.160.0, um único arquivo HTML) a partir de uma planta baixa em PDF ou imagem. Reproduz o projeto completo já validado: paredes e esquadrias a partir da planta, móveis procedurais, projeto luminotécnico com horários e cenas, portas de marcenaria, veículo, muros e portão de correr, terreno e paisagismo, rua e vizinhança, cobertura embutida com platibanda, tomadas conforme ABNT NBR 5410 e NBR 14136, e otimização de desempenho. Use quando alguém anexar uma planta baixa e pedir "maquete 3D", "casa 3D interativa", "modelo 3D da planta" ou "replicar o projeto da casa 3D".
+description: Versão final 1.0. Gera uma maquete 3D interativa e realista de uma residência (Three.js 0.160.0, um único arquivo HTML) a partir de uma planta baixa em PDF ou imagem. Reproduz o projeto completo já validado: paredes e esquadrias a partir da planta, móveis procedurais, projeto luminotécnico com horários e cenas, portas de marcenaria, veículo sob demanda, muros e portão de correr, terreno e paisagismo, rua e vizinhança, cobertura embutida com platibanda, tomadas conforme ABNT NBR 5410 e NBR 14136, e otimização de desempenho. Use quando alguém anexar uma planta baixa e pedir "maquete 3D", "casa 3D interativa", "modelo 3D da planta" ou "replicar o projeto da casa 3D".
 ---
 
 # Casa 3D a partir da planta baixa
@@ -8,7 +8,7 @@ description: Gera uma maquete 3D interativa e realista de uma residência (Three
 Esta skill transforma **uma planta baixa** em uma **maquete 3D interativa** com o mesmo conjunto de recursos de um projeto já entregue e validado. O resultado é **um único arquivo HTML** (Three.js 0.160.0 por CDN), que roda no navegador e pode ser publicado como artefato.
 
 O projeto original tem uma implementação de referência completa em
-`assets/reference-implementation.html` (≈ 3 300 linhas). Ela **não é um modelo genérico**: os dados da planta original estão nela. O trabalho desta skill é **trocar os dados** e **adaptar cada módulo** à nova planta, preservando a arquitetura, as regras e as soluções que já foram testadas.
+`assets/reference-implementation.html` (≈ 3 450 linhas, página inicial ≈ 300 KB). Ela **não é um modelo genérico**: os dados da planta original estão nela. O trabalho desta skill é **trocar os dados** e **adaptar cada módulo** à nova planta, preservando a arquitetura, as regras e as soluções que já foram testadas.
 
 ## Como usar
 
@@ -37,13 +37,13 @@ O projeto original tem uma implementação de referência completa em
 | 3 | Móveis | `references/03-moveis.md` | Móveis realistas nas posições da planta |
 | 4 | Iluminação | `references/04-iluminacao.md` | Horários, cenas, luminárias, balanço de branco |
 | 5 | Portas | `references/05-portas.md` | Portas de marcenaria animadas, com colisão |
-| 6 | Veículo (opcional) | `references/06-veiculo.md` | Carro na garagem, com troca de cor |
+| 6 | Veículo (opcional) | `references/06-veiculo.md` | Carro na garagem carregado **sob demanda** (`sw4.glb`), com troca de cor |
 | 7 | Muros, fachada e portão | `references/07-muros-fachada-portao.md` | Implantação no terreno, portão de correr |
 | 8 | Terreno e paisagismo | `references/08-paisagismo.md` | Jardim e vasos, sem inventar o que a planta nega |
 | 9 | Rua e vizinhança | `references/09-rua-e-vizinhanca.md` | Contexto urbano, desligável (padrão: vizinhança desligada) |
 | 10 | Cobertura | `references/10-cobertura.md` | Laje, telhado embutido atrás de platibanda, drenagem |
 | 11 | Tomadas elétricas | `references/11-tomadas-nbr5410.md` | Pontos no padrão NBR 14136 e critérios da NBR 5410, com auditoria geométrica (quantidade, volumes de banheiro, TUE, furos) |
-| 12 | Desempenho | `references/12-desempenho.md` | Mescla, sob demanda, perfis de qualidade |
+| 12 | Desempenho | `references/12-desempenho.md` | Mescla, sob demanda, perfis de qualidade (padrão **Desempenho**) |
 | 13 | Verificação e entrega | `references/13-verificacao-e-armadilhas.md` | Checklist, erros conhecidos, publicação |
 
 A ordem importa: os módulos usam ajudantes definidos antes (`boxGeo`, `wUV`, `addMesh`, `place`, `texCanvas`...). A implementação de referência já está na ordem certa; **mantenha a ordem das seções**.
@@ -73,8 +73,10 @@ Cada guia em `references/` traz: **objetivo**, **o que foi feito no projeto orig
 Ao terminar cada fase, **gere o build e abra no navegador**:
 
 ```
-python scripts/build.py --template casa_template.html --plan plan.b64 --out casa_out.html
+python scripts/build.py --template casa_template.html --plan plan.b64 --out casa_out.html [--standalone]
 ```
+
+Para publicar em servidor próprio: `--standalone`, mais o `sw4.glb` (se houver carro) na mesma pasta do `index.html`.
 
 ### Fase 13: entrega
 
@@ -88,16 +90,19 @@ Copie a pasta `casa-3d-a-partir-da-planta` para a pasta de skills do Claude Code
 
 - `SKILL.md`: este roteiro.
 - `references/01` a `references/13`: guia de cada fase.
-- `assets/reference-implementation.html`: implementação de referência completa (marcadores `__PLAN_B64__` e `__SW4_B64__` ficam vazios até o build).
+- `assets/reference-implementation.html`: implementação de referência completa (o marcador `__PLAN_B64__` fica vazio até o build).
+- `assets/qa/outlets-audit.mjs`: auditoria automática das tomadas (NBR 5410 e NBR 14136). Uso: `node assets/qa/outlets-audit.mjs casa_out.html`.
 - `assets/alternativas/telhado-ceramico.js`: alternativa de cobertura com telha cerâmica aparente.
 - `scripts/extract_plan_vectors.py`: extrai traços e textos do PDF da planta.
 - `scripts/pdf_to_png.py`: converte a planta em PNG reduzido para a sobreposição.
-- `scripts/build.py`: substitui os marcadores base64 e gera o HTML final.
+- `scripts/build.py`: substitui o marcador da planta e gera o HTML final (`--standalone` para hospedar em servidor, com UTF-8 e viewport).
 
 ## O que NÃO fazer
 
 - Não copiar os dados da casa original (paredes, móveis, tomadas, medidas do terreno) para uma planta nova.
 - Não deixar posições de móvel, luminária ou tomada "chutadas": derive da planta e valide visualmente.
 - Não ligar vizinhança, rua e carro por padrão se atrapalharem a leitura da casa. No original: rua ligada, vizinhança **desligada** por padrão.
-- Não usar `fetch` para carregar arquivos (bloqueado no visualizador de artefatos). Use base64 inline.
+- Não embutir o carro em base64: ele é um arquivo separado, baixado só quando a pessoa liga "Carro". A planta (PNG pequeno) continua em base64.
+- Não iniciar a qualidade em "Alto": o padrão é sempre "Desempenho".
+- Não deixar a página sem `<meta charset="utf-8">` ao hospedar fora de artefato (use `--standalone`).
 - Não publicar sem abrir e testar.
